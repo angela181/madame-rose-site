@@ -1,0 +1,81 @@
+---
+---
+
+<section class="bg-[--color-rose] py-24 px-6 overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+      <!-- Text side -->
+      <div>
+        <p
+          class="text-[--color-magenta] mb-3"
+          style="font-family: 'Great Vibes', cursive; font-size: 2rem;"
+        >
+          Nuestro espacio
+        </p>
+        <h2
+          class="text-[--color-text] mb-6"
+          style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.2;"
+        >
+          Un lugar diseñado<br />solo para ti
+        </h2>
+        <div class="w-12 h-px bg-[--color-gold] mb-6"></div>
+        <p
+          class="text-[--color-text]/80 mb-5 leading-relaxed"
+          style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8;"
+        >
+          Madame Rosé no es un salón de paso. Es un boutique íntimo y exclusivo en el corazón de Bogotá — donde cada detalle fue pensado para que te sientas especial desde que entras.
+        </p>
+        <p
+          class="text-[--color-text]/80 mb-8 leading-relaxed"
+          style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8;"
+        >
+          Tres consultorios privados, atención personalizada, y un equipo que te escucha y te cuida. Aquí tu bienestar es la prioridad — no la cantidad de clientas del día.
+        </p>
+        <a
+          href="/nosotras"
+          class="inline-flex items-center gap-2 text-sm text-[--color-text] font-[500] hover:text-[--color-magenta] transition-colors"
+          style="font-family: 'Jost', sans-serif;"
+        >
+          Conocer nuestra historia
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Visual side: boutique photo with quote overlay -->
+      <div class="relative">
+        <!-- Gold corner accents -->
+        <div class="absolute -top-3 -left-3 w-10 h-10 border-t border-l border-[#CFCA91] opacity-60 z-10" aria-hidden="true"></div>
+        <div class="absolute -bottom-3 -right-3 w-10 h-10 border-b border-r border-[#CFCA91] opacity-60 z-10" aria-hidden="true"></div>
+
+        <div class="relative rounded-[8px] overflow-hidden" style="height: 420px;">
+          <img
+            src="/images/photo-1.png"
+            alt="Clienta disfrutando su cita en Madame Rosé"
+            class="w-full h-full object-cover object-center"
+          />
+          <!-- Dark gradient at bottom for text legibility -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+          <!-- Quote overlay -->
+          <div class="absolute bottom-0 left-0 right-0 p-8">
+            <p
+              class="text-[#CFCA91] mb-4 leading-relaxed"
+              style="font-family: 'Great Vibes', cursive; font-size: 1.6rem; line-height: 1.5;"
+            >
+              "Cada clienta merece sentir que este espacio fue creado solo para ella."
+            </p>
+            <div class="w-8 h-px bg-[#CFCA91] opacity-50 mb-3"></div>
+            <p
+              class="text-white/60 text-xs"
+              style="font-family: 'Jost', sans-serif; font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase;"
+            >
+              Equipo Madame Rosé
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

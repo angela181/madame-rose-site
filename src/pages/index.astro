@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ServicesStars from '../components/ServicesStars.astro';
+import AboutTeaser from '../components/AboutTeaser.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Footer from '../components/Footer.astro';
+import SectionDivider from '../components/SectionDivider.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+---
+
+<BaseLayout
+  title="Inicio"
+  description="Madame Rosé — Boutique de belleza premium en Bogotá. Extensiones de pestañas con fibra tecnológica, manicure press on, limpiezas faciales y más."
+>
+  <Header />
+  <main>
+    <Hero
+      scriptText="Es tu momento."
+      headline="Belleza que habla por ti"
+      subheadline="Boutique íntimo y exclusivo en Bogotá. Pestañas, cejas, uñas y piel — con el cuidado y la calidad que mereces."
+      buttonText="Agenda tu cita"
+      buttonUrl="https://wa.me/573152530062"
+    />
+    <SectionDivider />
+    <ServicesStars />
+    <PhotoGallery />
+    <SectionDivider />
+    <AboutTeaser />
+    <SectionDivider variant="simple" />
+    <Testimonials />
+    <SectionDivider variant="simple" />
+    <CtaBanner
+      headline="¿Lista para tu momento?"
+      body="Escríbenos por WhatsApp y cuéntanos qué servicio te interesa. Te respondemos rápido."
+      buttonText="Escríbenos ahora"
+      buttonUrl="https://wa.me/573152530062"
+      variant="dark"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

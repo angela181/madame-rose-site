@@ -1,0 +1,88 @@
+---
+const faqs = [
+  {
+    question: '¿Cómo agendo mi cita?',
+    answer: 'Por WhatsApp al 315 253 0062. Cuéntanos qué servicio te interesa y te damos disponibilidad.',
+  },
+  {
+    question: '¿Dónde están ubicadas?',
+    answer: 'Estamos en Carrera 13 # 51-24, Oficina 401, Bogotá. Es un espacio privado en el cuarto piso — íntimo y exclusivo.',
+  },
+  {
+    question: '¿Cuánto dura cada servicio?',
+    answer: 'Depende del servicio. Las extensiones de pestañas toman entre 1.5 y 2.5 horas. El manicure entre 45 minutos y 1.5 horas. La limpieza facial alrededor de 1.5 horas. Al agendar te confirmamos el tiempo exacto.',
+  },
+  {
+    question: '¿Tienen disponibilidad los fines de semana?',
+    answer: 'Sí. Escríbenos por WhatsApp y revisamos la disponibilidad. Es mejor agendar con anticipación para asegurarte tu espacio.',
+  },
+  {
+    question: '¿Cuáles son los precios?',
+    answer: 'Los precios varían según el servicio y el diseño. Escríbenos por WhatsApp y con gusto te cotizamos según lo que necesitas.',
+  },
+];
+---
+
+<section class="bg-[--color-rose] py-24 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="section-title-bar mb-12">
+      <h2
+        style="font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 5vw, 3rem); color: var(--color-text);"
+        class="px-4"
+      >
+        Preguntas frecuentes
+      </h2>
+    </div>
+
+    <div class="flex flex-col gap-4" id="faq-list">
+      {faqs.map((faq, i) => (
+        <div class="bg-white rounded-[8px] overflow-hidden" data-faq>
+          <button
+            class="w-full text-left px-6 py-5 flex items-center justify-between gap-4"
+            data-faq-btn
+            aria-expanded="false"
+          >
+            <span
+              class="text-[--color-text] font-[400]"
+              style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;"
+            >
+              {faq.question}
+            </span>
+            <svg
+              data-faq-icon
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="w-4 h-4 shrink-0 text-[--color-gold] transition-transform duration-200"
+            >
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div data-faq-answer class="hidden px-6 pb-5">
+            <p
+              class="text-[--color-muted] leading-relaxed"
+              style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.95rem; line-height: 1.8;"
+            >
+              {faq.answer}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-faq]').forEach(faq => {
+    const btn = faq.querySelector('[data-faq-btn]');
+    const answer = faq.querySelector('[data-faq-answer]');
+    const icon = faq.querySelector('[data-faq-icon]');
+
+    btn?.addEventListener('click', () => {
+      const isOpen = !answer?.classList.contains('hidden');
+      answer?.classList.toggle('hidden', isOpen);
+      icon?.classList.toggle('rotate-180', !isOpen);
+      btn?.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+</script>

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ServicesDetail from '../components/ServicesDetail.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Servicios"
+  description="Menú completo de servicios de Madame Rosé: extensiones de pestañas, cejas, uñas y limpiezas faciales en Bogotá, Colombia."
+>
+  <Header />
+  <main>
+    <!-- Page hero -->
+    <section class="bg-black pt-40 pb-24 px-6 relative overflow-hidden">
+      <div class="absolute top-20 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFCA91]/30 to-transparent" aria-hidden="true"></div>
+
+      <div class="max-w-3xl mx-auto text-center">
+        <p
+          class="text-[--color-gold] mb-4"
+          style="font-family: 'Great Vibes', cursive; font-size: 2.2rem;"
+        >
+          Todo lo que ofrecemos
+        </p>
+        <h1
+          class="text-white mb-6"
+          style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300;"
+        >
+          Nuestros Servicios
+        </h1>
+        <p
+          class="text-white/60 max-w-lg mx-auto"
+          style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8;"
+        >
+          Cada servicio diseñado para que salgas sintiéndote increíble. Sin precios escondidos — escríbenos y te cotizamos con gusto.
+        </p>
+        <div class="flex items-center justify-center gap-4 mt-6" aria-hidden="true">
+          <div class="h-px w-12 bg-[--color-gold] opacity-40"></div>
+          <div class="w-1 h-1 rounded-full bg-[--color-gold] opacity-40"></div>
+          <div class="h-px w-12 bg-[--color-gold] opacity-40"></div>
+        </div>
+      </div>
+
+      <!-- Category quick nav -->
+      <div class="max-w-2xl mx-auto mt-12 flex flex-wrap items-center justify-center gap-3">
+        {['Pestañas', 'Cejas', 'Uñas', 'Piel'].map((cat, i) => {
+          const ids = ['pestanas', 'cejas', 'unas', 'piel'];
+          return (
+            <a
+              href={`#${ids[i]}`}
+              class="text-white/60 border border-white/20 text-sm px-5 py-2 rounded-full hover:border-[--color-gold] hover:text-[--color-gold] transition-colors"
+              style="font-family: 'Jost', sans-serif; font-weight: 400; letter-spacing: 0.1em;"
+            >
+              {cat}
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <ServicesDetail />
+    <FAQ />
+    <CtaBanner
+      headline="¿Cuál es tu servicio?"
+      body="Escríbenos por WhatsApp, cuéntanos qué quieres y te ayudamos a agendar."
+      buttonText="Agenda tu cita por WhatsApp"
+      buttonUrl="https://wa.me/573152530062"
+      variant="dark"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

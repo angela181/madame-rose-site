@@ -1,0 +1,61 @@
+---
+const photos = [
+  {
+    src: '/images/photo-2.png',
+    alt: 'Extensiones de pestañas con fibra tecnológica',
+    label: 'Pestañas',
+  },
+  {
+    src: '/images/photo-3.png',
+    alt: 'Nail art — diseño en rojo con detalles en plata',
+    label: 'Nail Art',
+  },
+  {
+    src: '/images/photo-6.png',
+    alt: 'Manicure gris con estampado leopardo',
+    label: 'Manicure',
+  },
+];
+---
+
+<section class="bg-[--color-bg] py-6 px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Section label -->
+    <p
+      class="text-center text-[--color-muted] mb-8 tracking-[0.3em] uppercase text-xs"
+      style="font-family: 'Jost', sans-serif;"
+    >
+      Nuestro trabajo
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {photos.map((photo, i) => (
+        <div class="group relative overflow-hidden rounded-[4px]" style={i === 1 ? "height: 380px;" : "height: 320px;"}>
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <!-- Hover overlay -->
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300"></div>
+          <!-- Label -->
+          <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+            <span
+              class="text-white text-xs tracking-[0.25em] uppercase"
+              style="font-family: 'Jost', sans-serif;"
+            >
+              {photo.label}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Gold divider below -->
+    <div class="flex items-center justify-center gap-4 mt-10" aria-hidden="true">
+      <div class="h-px flex-1 max-w-xs bg-gradient-to-r from-transparent to-[#CFCA91]/30"></div>
+      <div class="w-1 h-1 rounded-full bg-[#CFCA91] opacity-50"></div>
+      <div class="h-px flex-1 max-w-xs bg-gradient-to-l from-transparent to-[#CFCA91]/30"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #FAF6F0;
+  --color-rose: #F4D1EE;
+  --color-text: #1A1A1A;
+  --color-gold: #CFCA91;
+  --color-black: #000000;
+  --color-magenta: #D4006E;
+  --color-muted: #7a7265;
+  --color-border: #e8e0d8;
+  --color-white: #ffffff;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  --radius: 8px;
+  --radius-full: 9999px;
+  --spacing-section: 6rem;
+}
+
+/* Explicit :root vars so CSS custom properties work everywhere */
+:root {
+  --color-bg: #FAF6F0;
+  --color-rose: #F4D1EE;
+  --color-text: #1A1A1A;
+  --color-gold: #CFCA91;
+  --color-black: #000000;
+  --color-magenta: #D4006E;
+  --color-muted: #7a7265;
+  --color-border: #e8e0d8;
+  --color-white: #ffffff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.font-script {
+  font-family: var(--font-script) !important;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Section title with gold lines */
+.section-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.section-title-bar::before,
+.section-title-bar::after {
+  content: '';
+  flex: 1;
+  max-width: 100px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fadeInUp 0.7s ease 0.15s both;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fadeInUp 0.7s ease 0.3s both;
+}
+
+.animate-fade-in-delay-3 {
+  animation: fadeInUp 0.7s ease 0.45s both;
+}
+
+/* Gold underline accent */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--color-gold);
+}
+
+/* WhatsApp button pulse */
+@keyframes pulse-magenta {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 0, 110, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(212, 0, 110, 0); }
+}
+
+.btn-whatsapp {
+  animation: pulse-magenta 2.5s ease infinite;
+}

@@ -1,0 +1,16 @@
+{
+  "businessName": "Madame Rosé",
+  "tagline": "Boutique de belleza",
+  "whatsapp": "https://wa.me/573152530062",
+  "whatsappNumber": "315 253 0062",
+  "instagram": "https://www.instagram.com/madamerose.leboutique",
+  "instagramHandle": "@madamerose.leboutique",
+  "address": "Carrera 13 # 51-24, Oficina 401, Bogotá",
+  "navLinks": [
+    { "text": "Inicio", "url": "/" },
+    { "text": "Nosotras", "url": "/nosotras" },
+    { "text": "Servicios", "url": "/servicios" }
+  ],
+  "ctaText": "Agenda tu cita",
+  "ctaUrl": "https://wa.me/573152530062"
+}

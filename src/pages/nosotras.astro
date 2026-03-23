@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ValuesGrid from '../components/ValuesGrid.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Nosotras"
+  description="Conoce la historia de Madame Rosé — boutique de belleza íntimo y exclusivo en Bogotá, Colombia."
+>
+  <Header />
+  <main>
+    <!-- Minimal hero -->
+    <section class="bg-black pt-40 pb-24 px-6 relative overflow-hidden">
+      <!-- Gold accent line -->
+      <div class="absolute top-20 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFCA91]/30 to-transparent" aria-hidden="true"></div>
+
+      <div class="max-w-3xl mx-auto text-center">
+        <p
+          class="text-[--color-gold] mb-4"
+          style="font-family: 'Great Vibes', cursive; font-size: 2.2rem;"
+        >
+          Bienvenida
+        </p>
+        <h1
+          class="text-white mb-6"
+          style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; letter-spacing: 0.02em;"
+        >
+          a Madame Rosé
+        </h1>
+        <div class="flex items-center justify-center gap-4" aria-hidden="true">
+          <div class="h-px w-12 bg-[--color-gold] opacity-40"></div>
+          <div class="w-1 h-1 rounded-full bg-[--color-gold] opacity-40"></div>
+          <div class="h-px w-12 bg-[--color-gold] opacity-40"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story section -->
+    <section class="bg-[--color-bg] py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20 items-center">
+          <!-- Image block -->
+          <div class="relative">
+            <div class="bg-[--color-rose] rounded-[8px] aspect-[4/5] flex items-center justify-center overflow-hidden relative">
+              <!-- Decorative placeholder — replace with real photo -->
+              <div class="absolute inset-0 bg-[--color-rose]"></div>
+              <div class="relative z-10 text-center p-10">
+                <p
+                  class="text-[--color-magenta] opacity-30 select-none"
+                  style="font-family: 'Great Vibes', cursive; font-size: 5rem; line-height: 1;"
+                  aria-hidden="true"
+                >
+                  Madame<br />Rosé
+                </p>
+              </div>
+              <!-- Gold corner accents -->
+              <div class="absolute top-5 left-5 w-10 h-10" aria-hidden="true">
+                <div class="absolute top-0 left-0 w-6 h-px bg-[--color-gold] opacity-60"></div>
+                <div class="absolute top-0 left-0 w-px h-6 bg-[--color-gold] opacity-60"></div>
+              </div>
+              <div class="absolute bottom-5 right-5 w-10 h-10" aria-hidden="true">
+                <div class="absolute bottom-0 right-0 w-6 h-px bg-[--color-gold] opacity-60"></div>
+                <div class="absolute bottom-0 right-0 w-px h-6 bg-[--color-gold] opacity-60"></div>
+              </div>
+            </div>
+            <!-- Offset gold box decoration -->
+            <div class="absolute -bottom-4 -right-4 w-28 h-28 border border-[--color-gold] opacity-20 rounded-[8px] -z-10" aria-hidden="true"></div>
+          </div>
+
+          <!-- Story text -->
+          <div>
+            <p
+              class="text-[--color-magenta] mb-3"
+              style="font-family: 'Great Vibes', cursive; font-size: 1.8rem;"
+            >
+              Nuestra historia
+            </p>
+            <h2
+              class="text-[--color-text] mb-5"
+              style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 400; line-height: 1.2;"
+            >
+              Un boutique que nació del amor a hacer sentir bien
+            </h2>
+            <div class="w-10 h-px bg-[--color-gold] mb-6" aria-hidden="true"></div>
+            <div style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.95rem; line-height: 1.9; color: rgba(26,26,26,0.75);" class="flex flex-col gap-4">
+              <p>
+                Madame Rosé nació de una convicción sencilla: que cada persona merece un espacio donde sentirse especial. No un salón de paso lleno de clientes, sino un lugar íntimo donde la atención es completa, el trato es cálido y los resultados hablan solos.
+              </p>
+              <p>
+                Nuestro boutique está ubicado en un espacio privado en el corazón de Bogotá — tres consultorios en el cuarto piso de la Carrera 13, lejos del ruido de la calle. Porque la exclusividad no es un lujo: es una decisión de cómo queremos tratarte.
+              </p>
+              <p>
+                Desde las extensiones de pestañas con fibra tecnológica hasta las limpiezas faciales profundas, cada servicio está diseñado para que salgas sintiéndote renovada, segura y lista para lo que venga.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ValuesGrid />
+
+    <CtaBanner
+      headline="Ven a conocernos"
+      body="Agenda tu primera cita por WhatsApp y vive la experiencia Madame Rosé."
+      buttonText="Agenda tu primera cita"
+      buttonUrl="https://wa.me/573152530062"
+      variant="rose"
+    />
+  </main>
+  <Footer />
+</BaseLayout>

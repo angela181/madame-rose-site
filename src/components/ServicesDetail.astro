@@ -1,0 +1,166 @@
+---
+const categories = [
+  {
+    id: 'pestanas',
+    label: 'Pestañas',
+    headline: 'Mirada que habla sola',
+    description: 'La mirada que siempre quisiste, sin esfuerzo diario. Nuestras extensiones con fibra tecnológica son livianas, duraderas y de un acabado tan natural que nadie adivina que no son tuyas.',
+    bgClass: 'bg-[--color-bg]',
+    services: [
+      {
+        name: 'Extensiones de pestañas',
+        detail: 'Fibra tecnológica de alta durabilidad — el servicio estrella del boutique. Volumen, longitud y curvatura natural.',
+        badge: 'Estrella',
+      },
+      {
+        name: 'Lifting de pestañas',
+        detail: 'Levantamiento y curvado permanente de tus pestañas naturales. El efecto durar hasta 8 semanas.',
+        badge: '',
+      },
+    ],
+  },
+  {
+    id: 'cejas',
+    label: 'Cejas',
+    headline: 'La forma perfecta para tu cara',
+    description: 'Las cejas enmarcan todo. Diseñamos la forma que mejor va con tu rostro y te enseñamos a mantenerlas. Desde el laminado que las peine solas, hasta el sombreado que da definición sin maquillaje.',
+    bgClass: 'bg-[--color-rose]',
+    services: [
+      {
+        name: 'Laminado de cejas',
+        detail: 'Tratamiento para ordenar, fijar y dar forma definida. Resultado: cejas peinadas y estructuradas por semanas.',
+        badge: '',
+      },
+      {
+        name: 'Diseño, aplicación y sombreado',
+        detail: 'Diseño completo con técnica de sombreado. Cejas simétricas y definidas — con o sin maquillaje.',
+        badge: '',
+      },
+    ],
+  },
+  {
+    id: 'unas',
+    label: 'Uñas',
+    headline: 'El detalle que siempre se nota',
+    description: 'En Bogotá las manos hablan. Uñas impecables dan confianza en reuniones, en el trabajo, en todos lados. Ofrecemos todo el menú: desde press on instantáneas hasta diseños acrílicos a medida.',
+    bgClass: 'bg-black',
+    services: [
+      {
+        name: 'Manicure Press On',
+        detail: 'Uñas personalizadas listas para colocar. Sin daño en tu uña natural, diseños únicos, acabado profesional.',
+        badge: 'Estrella',
+      },
+      {
+        name: 'Uñas acrílicas',
+        detail: 'Extensión y diseño con polvo acrílico. Durabilidad y versatilidad en el diseño.',
+        badge: '',
+      },
+      {
+        name: 'Uñas poligel',
+        detail: 'Más ligeras que el acrílico, con acabado más natural. Ideal para quienes buscan extensión sin peso.',
+        badge: '',
+      },
+      {
+        name: 'Semipermanente',
+        detail: 'Esmaltado de larga duración sobre uña natural. Colores vibrantes que duran semanas.',
+        badge: '',
+      },
+      {
+        name: 'Pedicure',
+        detail: 'Cuidado completo de pies y uñas. Porque merecerte atención completa también incluye lo que nadie más ve.',
+        badge: '',
+      },
+    ],
+  },
+  {
+    id: 'piel',
+    label: 'Piel',
+    headline: 'Salud real desde adentro',
+    description: 'Más que estética — es bienestar. La limpieza facial profunda limpia los poros, elimina impurezas y deja la piel radiante. Para mujeres, hombres y adolescentes.',
+    bgClass: 'bg-[--color-rose]',
+    services: [
+      {
+        name: 'Limpieza facial profunda',
+        detail: 'Tratamiento completo de limpieza y purificación. Poros limpios, piel luminosa. Resultados desde la primera sesión.',
+        badge: 'Estrella',
+      },
+    ],
+  },
+];
+---
+
+<div>
+  {categories.map((cat, i) => (
+    <section id={cat.id} class={`${cat.bgClass} py-20 px-6`}>
+      <div class="max-w-6xl mx-auto">
+        <!-- Category label (Beauty Studio style) -->
+        <div class={`section-title-bar mb-12 ${cat.bgClass === 'bg-black' ? '[&::before]:bg-[--color-gold] [&::after]:bg-[--color-gold]' : ''}`}>
+          <h2
+            class={cat.bgClass === 'bg-black' ? 'text-white px-4' : 'text-[--color-text] px-4'}
+            style="font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 5vw, 3rem);"
+          >
+            {cat.label}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+          <!-- Description -->
+          <div>
+            <h3
+              class={`mb-4 ${cat.bgClass === 'bg-black' ? 'text-white' : 'text-[--color-text]'}`}
+              style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400;"
+            >
+              {cat.headline}
+            </h3>
+            <div class="w-8 h-px bg-[--color-gold] mb-5" aria-hidden="true"></div>
+            <p
+              class={`leading-relaxed mb-8 ${cat.bgClass === 'bg-black' ? 'text-white/70' : 'text-[--color-text]/75'}`}
+              style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8;"
+            >
+              {cat.description}
+            </p>
+            <a
+              href="https://wa.me/573152530062"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-[--color-magenta] text-white text-sm font-[500] px-6 py-3 rounded-[8px] hover:bg-[#b80060] transition-colors"
+              style="font-family: 'Jost', sans-serif;"
+            >
+              Agendar {cat.label}
+            </a>
+          </div>
+
+          <!-- Services list -->
+          <div class="flex flex-col gap-4">
+            {cat.services.map(s => (
+              <div class={`p-5 rounded-[8px] border ${cat.bgClass === 'bg-black' ? 'border-white/10 hover:border-[--color-gold]/40' : 'border-[--color-border] bg-white/60 hover:border-[--color-gold]'} transition-colors duration-300`}>
+                <div class="flex items-start justify-between gap-3 mb-2">
+                  <h4
+                    class={cat.bgClass === 'bg-black' ? 'text-white' : 'text-[--color-text]'}
+                    style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400;"
+                  >
+                    {s.name}
+                  </h4>
+                  {s.badge && (
+                    <span
+                      class="bg-[--color-gold] text-black text-[0.6rem] font-[500] px-2 py-0.5 rounded-full shrink-0 mt-1 tracking-wide"
+                      style="font-family: 'Jost', sans-serif;"
+                    >
+                      {s.badge}
+                    </span>
+                  )}
+                </div>
+                <p
+                  class={`text-sm leading-relaxed ${cat.bgClass === 'bg-black' ? 'text-white/50' : 'text-[--color-muted]'}`}
+                  style="font-family: 'Jost', sans-serif; font-weight: 300;"
+                >
+                  {s.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+</div>

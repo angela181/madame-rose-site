@@ -1,0 +1,31 @@
+---
+interface Props {
+  variant?: 'floral' | 'simple';
+}
+const { variant = 'floral' } = Astro.props;
+---
+
+<div class="flex items-center justify-center py-2 px-6" aria-hidden="true">
+  <div class="flex items-center gap-4 w-full max-w-6xl mx-auto">
+    <div class="flex-1 h-px bg-gradient-to-r from-transparent to-[#CFCA91]/40"></div>
+
+    {variant === 'floral' ? (
+      <svg width="48" height="24" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left leaf -->
+        <path d="M8 12 Q12 6 16 12 Q12 18 8 12Z" stroke="#CFCA91" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <!-- Center diamond -->
+        <path d="M24 7 L27 12 L24 17 L21 12 Z" stroke="#CFCA91" stroke-width="0.8" fill="none" opacity="0.8"/>
+        <circle cx="24" cy="12" r="1.2" fill="#CFCA91" opacity="0.7"/>
+        <!-- Right leaf -->
+        <path d="M40 12 Q36 6 32 12 Q36 18 40 12Z" stroke="#CFCA91" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <!-- Connector dots -->
+        <circle cx="18.5" cy="12" r="0.7" fill="#CFCA91" opacity="0.4"/>
+        <circle cx="29.5" cy="12" r="0.7" fill="#CFCA91" opacity="0.4"/>
+      </svg>
+    ) : (
+      <div class="w-1.5 h-1.5 rounded-full bg-[#CFCA91] opacity-60"></div>
+    )}
+
+    <div class="flex-1 h-px bg-gradient-to-l from-transparent to-[#CFCA91]/40"></div>
+  </div>
+</div>

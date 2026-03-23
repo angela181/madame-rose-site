@@ -1,0 +1,80 @@
+---
+interface Props {
+  headline: string;
+  body?: string;
+  buttonText: string;
+  buttonUrl: string;
+  variant?: 'dark' | 'rose' | 'gold';
+}
+
+const { headline, body, buttonText, buttonUrl, variant = 'dark' } = Astro.props;
+
+const bgClass = variant === 'rose'
+  ? 'bg-[--color-rose]'
+  : variant === 'gold'
+  ? 'bg-[--color-gold]'
+  : 'bg-[--color-bg]';
+---
+
+<section class={`${bgClass} relative py-24 px-6 overflow-hidden`}>
+  <!-- Gold border accents top + bottom -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFCA91] to-transparent opacity-50" aria-hidden="true"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFCA91] to-transparent opacity-50" aria-hidden="true"></div>
+
+  <!-- Subtle botanical watermark -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.03]" aria-hidden="true">
+    <svg width="320" height="320" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="58" stroke="#CFCA91" stroke-width="0.5"/>
+      <path d="M60 20 Q75 40 60 60 Q45 40 60 20Z" stroke="#CFCA91" stroke-width="0.8" fill="none"/>
+      <path d="M60 100 Q75 80 60 60 Q45 80 60 100Z" stroke="#CFCA91" stroke-width="0.8" fill="none"/>
+      <path d="M20 60 Q40 75 60 60 Q40 45 20 60Z" stroke="#CFCA91" stroke-width="0.8" fill="none"/>
+      <path d="M100 60 Q80 75 60 60 Q80 45 100 60Z" stroke="#CFCA91" stroke-width="0.8" fill="none"/>
+      <circle cx="60" cy="60" r="4" stroke="#CFCA91" stroke-width="0.8" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-2xl mx-auto text-center">
+    <!-- Script accent -->
+    <p class="text-[--color-gold] mb-3" style="font-family: 'Great Vibes', cursive; font-size: 2rem;">
+      Es tu momento
+    </p>
+
+    <h2
+      class="text-[--color-text] mb-4"
+      style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 400; line-height: 1.2;"
+    >
+      {headline}
+    </h2>
+
+    <!-- Gold divider -->
+    <div class="flex items-center justify-center gap-3 mb-6" aria-hidden="true">
+      <div class="h-px w-10 bg-[#CFCA91] opacity-50"></div>
+      <div class="w-1 h-1 rounded-full bg-[#CFCA91] opacity-60"></div>
+      <div class="h-px w-10 bg-[#CFCA91] opacity-50"></div>
+    </div>
+
+    {body && (
+      <p
+        class="text-[--color-muted] mb-10 max-w-lg mx-auto leading-relaxed"
+        style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 1rem; line-height: 1.8;"
+      >
+        {body}
+      </p>
+    )}
+    <a
+      href={buttonUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-whatsapp inline-flex items-center gap-3 text-white px-9 py-4 rounded-[8px] text-base font-[500] tracking-wide transition-colors duration-300"
+      style="background-color: #D4006E; font-family: 'Jost', sans-serif;"
+      onmouseover="this.style.backgroundColor='#b80060'"
+      onmouseout="this.style.backgroundColor='#D4006E'"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M11.998 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.309A9.964 9.964 0 0011.998 22c5.521 0 9.998-4.477 9.998-9.998C21.996 6.479 17.519 2 11.998 2zm0 18.267a8.263 8.263 0 01-4.211-1.15l-.302-.179-3.138.824.838-3.063-.197-.315A8.268 8.268 0 013.732 12c0-4.557 3.709-8.267 8.266-8.267S20.263 7.443 20.263 12c0 4.558-3.708 8.267-8.265 8.267z"/>
+      </svg>
+      {buttonText}
+    </a>
+  </div>
+</section>

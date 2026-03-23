@@ -1,0 +1,143 @@
+---
+const services = [
+  {
+    label: 'Pestañas',
+    title: 'Extensiones con Fibra Tecnológica',
+    description: 'Mirada intensa y definida que dura semanas. Sin maquillaje, sin esfuerzo — solo tú, perfecta.',
+    detail: 'También: Lifting de pestañas',
+    image: '/images/photo-2.png',
+    imageAlt: 'Extensiones de pestañas — Madame Rosé',
+    num: '01',
+    url: '/servicios',
+  },
+  {
+    label: 'Uñas',
+    title: 'Manicure Press On',
+    description: 'Uñas impecables en minutos. Diseños únicos, sin daño en tu uña natural. El accesorio que siempre se nota.',
+    detail: 'También: Acrílicas, Poligel, Semipermanente, Pedicure',
+    image: '/images/photo-5.png',
+    imageAlt: 'Manicure press on — Madame Rosé',
+    num: '02',
+    url: '/servicios',
+  },
+  {
+    label: 'Piel',
+    title: 'Limpieza Facial Profunda',
+    description: 'Poros limpios, piel luminosa y saludable. Más que belleza — es bienestar real desde adentro.',
+    detail: 'Para todos: mujeres, hombres y adolescentes',
+    image: null,
+    accent: 'bg-[--color-gold]',
+    num: '03',
+    url: '/servicios',
+  },
+];
+---
+
+<section class="bg-[--color-bg] py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="section-title-bar mb-16">
+      <h2
+        style="font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 5vw, 3rem); color: var(--color-text);"
+        class="px-4"
+      >
+        Nuestros Servicios Estrella
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {services.map((s) => (
+        <div class="group flex flex-col overflow-hidden rounded-[8px] border border-[--color-border] hover:shadow-xl transition-all duration-300">
+
+          <!-- Card header: photo or color accent -->
+          {s.image ? (
+            <div class="relative h-52 overflow-hidden">
+              <img
+                src={s.image}
+                alt={s.imageAlt}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-black/30"></div>
+              <div class="absolute bottom-0 left-0 right-0 px-5 pb-4 flex items-end justify-between">
+                <span
+                  class="text-white text-xs font-[500] tracking-[0.3em] uppercase"
+                  style="font-family: 'Jost', sans-serif;"
+                >
+                  {s.label}
+                </span>
+                <span
+                  class="text-white opacity-50"
+                  style="font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; line-height: 1;"
+                >
+                  {s.num}
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div class={`${s.accent} px-6 pt-8 pb-6 flex items-end justify-between`}>
+              <span
+                class="text-black text-xs font-[500] tracking-[0.3em] uppercase"
+                style="font-family: 'Jost', sans-serif;"
+              >
+                {s.label}
+              </span>
+              <span
+                class="text-black opacity-30"
+                style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; line-height: 1;"
+              >
+                {s.num}
+              </span>
+            </div>
+          )}
+
+          <!-- Content -->
+          <div class="bg-white flex flex-col flex-1 p-6">
+            <h3
+              class="text-[--color-text] mb-3"
+              style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400;"
+            >
+              {s.title}
+            </h3>
+            <p
+              class="text-[--color-muted] mb-5 flex-1 leading-relaxed"
+              style="font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300;"
+            >
+              {s.description}
+            </p>
+            <p
+              class="text-[--color-gold] text-xs mb-6"
+              style="font-family: 'Jost', sans-serif; font-weight: 400;"
+            >
+              {s.detail}
+            </p>
+            <a
+              href={s.url}
+              class="inline-flex items-center gap-2 text-sm text-[--color-text] font-[500] hover:text-[--color-magenta] transition-colors group-hover:gap-3 duration-300"
+              style="font-family: 'Jost', sans-serif;"
+            >
+              Conocer más
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA to full services -->
+    <div class="text-center mt-14">
+      <a
+        href="/servicios"
+        class="inline-flex items-center gap-2 text-white px-8 py-3.5 rounded-[8px] text-sm font-[500] tracking-wide transition-all duration-300"
+        style="background-color: #1A1A1A; font-family: 'Jost', sans-serif; letter-spacing: 0.05em;"
+        onmouseover="this.style.backgroundColor='#D4006E'"
+        onmouseout="this.style.backgroundColor='#1A1A1A'"
+      >
+        Ver menú completo de servicios
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

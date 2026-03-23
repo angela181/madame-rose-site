@@ -1,0 +1,65 @@
+---
+const values = [
+  {
+    icon: '✦',
+    title: 'Calidad sin compromiso',
+    description: 'Usamos los mejores materiales del mercado — como nuestra fibra tecnológica para pestañas. Nunca cortamos caminos.',
+  },
+  {
+    icon: '✦',
+    title: 'Trato personal y cálido',
+    description: 'Aquí te conocemos por tu nombre, recordamos lo que te gusta y te atendemos como si fueras la única del día.',
+  },
+  {
+    icon: '✦',
+    title: 'Belleza para todas',
+    description: 'Nuestro espacio es inclusivo y acogedor. Mujeres, hombres, adolescentes — todas las personas son bienvenidas.',
+  },
+  {
+    icon: '✦',
+    title: 'Tu bienestar primero',
+    description: 'No solo queremos que te veas increíble — queremos que salgas sintiéndote renovada, relajada y empoderada.',
+  },
+];
+---
+
+<section class="bg-[--color-bg] py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="section-title-bar mb-16">
+      <h2
+        style="font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 5vw, 3rem); color: var(--color-text);"
+        class="px-4"
+      >
+        Lo que nos mueve
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {values.map((v) => (
+        <div class="flex gap-6 p-8 bg-white rounded-[8px] border border-[--color-border] hover:border-[--color-gold] transition-colors duration-300">
+          <div
+            class="text-[--color-gold] shrink-0 mt-1"
+            style="font-size: 1.2rem;"
+            aria-hidden="true"
+          >
+            {v.icon}
+          </div>
+          <div>
+            <h3
+              class="text-[--color-text] mb-2"
+              style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400;"
+            >
+              {v.title}
+            </h3>
+            <p
+              class="text-[--color-muted] leading-relaxed"
+              style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 0.95rem; line-height: 1.8;"
+            >
+              {v.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
